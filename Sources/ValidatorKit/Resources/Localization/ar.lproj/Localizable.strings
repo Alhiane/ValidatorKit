@@ -14,6 +14,11 @@
 "validation.date" = "يرجى إدخال تاريخ صالح.";
 "validation.range" = "يجب أن تكون القيمة بين %@ و %@.";
 "validation.pattern" = "القيمة لا تتطابق مع النموذج المطلوب.";
+"validation.prefix" = "يجب أن تبدأ القيمة بـ %@.";
+"validation.suffix" = "يجب أن تنتهي القيمة بـ %@.";
+"validation.contains" = "يجب أن تحتوي القيمة على %@.";
+"validation.noWhitespace" = "يجب ألا تحتوي القيمة على أي محارف بيضاء.";
+"validation.characterSet" = "يجب أن تحتوي القيمة على المحارف المسموح بها فقط.";
 "validation.url" = "يرجى إدخال عنوان URL صالح.";
 "validation.inArray" = "يجب أن تكون القيمة واحدة من الخيارات المسموح بها.";
 "validation.requiredIf" = "هذا الحقل مطلوب بناءً على الشرط المحدد.";

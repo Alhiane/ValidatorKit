@@ -185,6 +185,25 @@ struct RulesTests {
 // schema
 @Suite("Schema Test")
 struct SchemaTests {
+    @Test("String rules chain and preserve custom messages in registration order")
+    func testStringRuleChain() async {
+        let schema = ValidationSchema()
+            .field("code")
+            .prefix("ID", message: "Missing ID")
+            .suffix("Z", message: "Missing Z")
+            .contains("9", message: "Missing 9")
+            .noWhitespace(message: "No spaces")
+            .characterSet(.alphanumerics, message: "Letters and numbers only")
+            .ready()
+
+        #expect(schema.validate(["code": "ID9Z"]).isValid)
+        let errors = ["Missing ID", "Missing Z", "Missing 9", "No spaces", "Letters and numbers only"]
+        #expect(schema.validate([:]).errors["code"] == errors)
+        #expect(schema.validate(["code": "bad code"]).errors["code"] == errors)
+        let result = await schema.validateAsync(["code": "ID 9Z"])
+        #expect(result.errors["code"] == ["No spaces", "Letters and numbers only"])
+    }
+
     @Test("Schema Validation") func testValidationSchema() {
         let username: String = "johndoe"
         let schema = ValidationSchema()
