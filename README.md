@@ -61,6 +61,17 @@ result.isValid            // false
 result.errors["email"]    // ["Please enter a valid email address."]
 ```
 
+Use string rules to check a file name or restrict the characters in a code.
+
+```swift
+let schema = ValidationSchema()
+    .field("file").prefix("report-").contains("-final").suffix(".csv").noWhitespace()
+    .field("code").required().characterSet(.alphanumerics)
+    .ready()
+```
+
+Matching is case-sensitive. `noWhitespace()` rejects Unicode whitespace, including line breaks. `characterSet(_:)` checks every Unicode scalar, including combining marks. Both accept an empty string. Add `required()` to reject it.
+
 Custom validation when a built-in rule isn't enough:
 
 ```swift

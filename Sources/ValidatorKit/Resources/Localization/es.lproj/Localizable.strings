@@ -14,6 +14,11 @@
 "validation.date" = "Por favor, introduce una fecha válida.";
 "validation.range" = "El valor debe estar entre %@ y %@.";
 "validation.pattern" = "El valor no coincide con el patrón requerido.";
+"validation.prefix" = "El valor debe comenzar por %@.";
+"validation.suffix" = "El valor debe terminar en %@.";
+"validation.contains" = "El valor debe contener %@.";
+"validation.noWhitespace" = "El valor no debe contener espacios en blanco.";
+"validation.characterSet" = "El valor solo puede contener caracteres permitidos.";
 "validation.url" = "Por favor, introduce una URL válida.";
 "validation.inArray" = "El valor debe ser una de las opciones permitidas.";
 "validation.requiredIf" = "Este campo es obligatorio según la condición especificada.";

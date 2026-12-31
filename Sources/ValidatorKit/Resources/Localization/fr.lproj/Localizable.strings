@@ -14,6 +14,11 @@
 "validation.date" = "Veuillez saisir une date valide.";
 "validation.range" = "La valeur doit être entre %@ et %@.";
 "validation.pattern" = "La valeur ne correspond pas au modèle requis.";
+"validation.prefix" = "La valeur doit commencer par %@.";
+"validation.suffix" = "La valeur doit se terminer par %@.";
+"validation.contains" = "La valeur doit contenir %@.";
+"validation.noWhitespace" = "La valeur ne doit contenir aucun caractère d’espacement.";
+"validation.characterSet" = "La valeur ne doit contenir que des caractères autorisés.";
 "validation.url" = "Veuillez saisir une URL valide.";
 "validation.inArray" = "La valeur doit être l'une des options autorisées.";
 "validation.requiredIf" = "Ce champ est obligatoire en fonction de la condition spécifiée.";

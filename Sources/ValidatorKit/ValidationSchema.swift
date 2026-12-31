@@ -1,3 +1,5 @@
+import Foundation
+
 /// A schema is built up through the `field(_:).rule()...` chain and is expected to
 /// stop mutating once `ready()` returns, before any validation runs. `@unchecked`
 /// is safe under that contract: without it a `@MainActor`-isolated schema (e.g. one
@@ -330,6 +332,33 @@ public class FieldValidator {
     @discardableResult
     public func ready() -> ValidationSchema {
         return schema
+    }
+}
+
+public extension FieldValidator {
+    private func addRule(_ rule: some ValidationRule) -> FieldValidator {
+        schema.addRule(name, AnyValidationRule(rule))
+        return self
+    }
+
+    @discardableResult func prefix(_ prefix: String, message: String? = nil) -> FieldValidator {
+        addRule(PrefixRule(prefix: prefix, message: message))
+    }
+
+    @discardableResult func suffix(_ suffix: String, message: String? = nil) -> FieldValidator {
+        addRule(SuffixRule(suffix: suffix, message: message))
+    }
+
+    @discardableResult func contains(_ substring: String, message: String? = nil) -> FieldValidator {
+        addRule(ContainsRule(substring: substring, message: message))
+    }
+
+    @discardableResult func noWhitespace(message: String? = nil) -> FieldValidator {
+        addRule(NoWhitespaceRule(message: message))
+    }
+
+    @discardableResult func characterSet(_ set: CharacterSet, message: String? = nil) -> FieldValidator {
+        addRule(CharacterSetRule(set: set, message: message))
     }
 }
 
